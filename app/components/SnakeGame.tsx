@@ -6,15 +6,15 @@ const GRID_SIZE = 20;
 const INITIAL_SPEED = 480;
 const COLOR_TRANSITION_DURATION = 450; // ms
 const RAINBOW_COLORS = [
-  "#f8b4b4",
-  "#f8cfb4",
-  "#f8eab4",
-  "#bdf8b4",
-  "#b4e3f8",
-  "#cbb4f8",
-  "#f8b4e3",
+  "#FF6B9D", // Bright pink
+  "#FFA94D", // Bright orange
+  "#FFD93D", // Bright yellow
+  "#6BCB77", // Bright green
+  "#4D96FF", // Bright blue
+  "#A78BFA", // Bright purple
+  "#FF5757", // Bright red
 ];
-const DEFAULT_SNAKE_COLOR = "#a0f4c5";
+const DEFAULT_SNAKE_COLOR = "#6BCB77";
 
 type Direction = "up" | "down" | "left" | "right";
 
@@ -106,11 +106,11 @@ export default function SnakeGame() {
       const cellHeight = height / GRID_SIZE;
       const pad = Math.max(1, Math.floor(Math.min(cellWidth, cellHeight) * 0.1));
 
-      ctx.fillStyle = "#1a1a2e";
+      ctx.fillStyle = "#E3F4FF";
       ctx.fillRect(0, 0, width, height);
 
-      ctx.strokeStyle = "#16213e";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#B8E0FF";
+      ctx.lineWidth = 2;
       for (let i = 0; i <= GRID_SIZE; i++) {
         ctx.beginPath();
         ctx.moveTo(i * cellWidth, 0);
@@ -131,7 +131,7 @@ export default function SnakeGame() {
         }
         ctx.fillStyle = visibleColor;
         ctx.shadowColor = visibleColor;
-        ctx.shadowBlur = i === 0 ? 8 : 0;
+        ctx.shadowBlur = i === 0 ? 12 : 4;
         ctx.fillRect(
           segment.x * cellWidth + pad,
           segment.y * cellHeight + pad,
@@ -142,6 +142,8 @@ export default function SnakeGame() {
       ctx.shadowBlur = 0;
 
       ctx.fillStyle = foodColor;
+      ctx.shadowColor = foodColor;
+      ctx.shadowBlur = 15;
       ctx.beginPath();
       ctx.arc(
         food.x * cellWidth + cellWidth / 2,
@@ -151,6 +153,7 @@ export default function SnakeGame() {
         Math.PI * 2
       );
       ctx.fill();
+      ctx.shadowBlur = 0;
     },
     []
   );
@@ -400,7 +403,7 @@ export default function SnakeGame() {
     >
       <div
         ref={containerRef}
-        className="flex-[3] min-h-0 flex items-center justify-center bg-[#0f0f1a] relative"
+        className="flex-1 min-h-0 flex items-center justify-center bg-[#A8E6FF] relative"
       >
         <canvas
           ref={canvasRef}
@@ -408,8 +411,8 @@ export default function SnakeGame() {
           style={{ touchAction: "none" }}
         />
         {countdown !== null && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a2e]/90 rounded-lg">
-            <span className="text-8xl font-bold text-emerald-400 tabular-nums animate-pulse">
+          <div className="absolute inset-0 flex items-center justify-center bg-white/95 rounded-lg">
+            <span className="text-8xl font-bold text-[#FF6B9D] tabular-nums animate-pulse drop-shadow-lg">
               {countdown}
             </span>
           </div>
@@ -417,18 +420,18 @@ export default function SnakeGame() {
         {!gameStarted && (
           <button
             onClick={runGame}
-            className="absolute mt-2 px-8 py-3 bg-emerald-500 text-white font-bold rounded-full shadow-lg active:scale-95 transition-transform"
+            className="absolute mt-2 px-8 py-3 bg-[#FFD93D] text-[#2D3748] font-bold rounded-full shadow-lg active:scale-95 transition-transform text-lg"
           >
             Start Game
           </button>
         )}
         {gameOver && (
-          <div className="absolute flex flex-col items-center gap-3 bg-[#1a1a2e]/95 rounded-2xl p-6">
-            <p className="text-xl font-bold text-white">Game Over!</p>
-            <p className="text-emerald-400">Score: {score}</p>
+          <div className="absolute flex flex-col items-center gap-3 bg-white/95 rounded-2xl p-6 shadow-2xl">
+            <p className="text-2xl font-bold text-[#FF6B9D]">Game Over!</p>
+            <p className="text-[#4D96FF] font-bold text-xl">Score: {score}</p>
             <button
               onClick={runGame}
-              className="px-8 py-3 bg-emerald-500 text-white font-bold rounded-full active:scale-95 transition-transform"
+              className="px-8 py-3 bg-[#6BCB77] text-white font-bold rounded-full active:scale-95 transition-transform text-lg shadow-lg"
             >
               Play Again
             </button>
@@ -436,44 +439,56 @@ export default function SnakeGame() {
         )}
       </div>
 
-      <div className="flex-[1] flex flex-col items-center justify-center gap-2 bg-[#1a1a2e] p-3 min-h-0">
-        <p className="text-emerald-400 font-bold text-base">Score: {score}</p>
+      <div className="flex flex-col items-center justify-center gap-2 bg-[#FFE5B4] p-2 pb-4">
+        <p className="text-[#FF6B9D] font-bold text-lg drop-shadow">Score: {score}</p>
         <div className="grid grid-cols-3 gap-2 place-items-center max-w-[180px]">
           <div />
           <button
             onTouchStart={handleTouch("up")}
             onClick={handleClick("up")}
-            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-emerald-600 active:bg-emerald-500 active:scale-95 shadow-lg flex items-center justify-center text-white text-xl"
+            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-[#4D96FF] active:bg-[#3A7BD5] active:scale-95 shadow-lg flex items-center justify-center text-white text-xl font-bold"
             aria-label="Up"
           >
-            ▲
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 6L6 12L8.5 12L12 8.5L15.5 12L18 12L12 6Z" fill="white" />
+              <path d="M8.5 12L12 15.5L15.5 12L12 12L8.5 12Z" fill="white" fillOpacity="0.6" />
+            </svg>
           </button>
           <div />
           <button
             onTouchStart={handleTouch("left")}
             onClick={handleClick("left")}
-            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-emerald-600 active:bg-emerald-500 active:scale-95 shadow-lg flex items-center justify-center text-white text-xl"
+            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-[#FF6B9D] active:bg-[#E55A8A] active:scale-95 shadow-lg flex items-center justify-center text-white text-xl font-bold"
             aria-label="Left"
           >
-            ◀
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 12L12 6L12 8.5L8.5 12L12 15.5L12 18L6 12Z" fill="white" />
+              <path d="M12 8.5L15.5 12L12 15.5L12 12L12 8.5Z" fill="white" fillOpacity="0.6" />
+            </svg>
           </button>
           <div className="w-14 h-14" />
           <button
             onTouchStart={handleTouch("right")}
             onClick={handleClick("right")}
-            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-emerald-600 active:bg-emerald-500 active:scale-95 shadow-lg flex items-center justify-center text-white text-xl"
+            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-[#6BCB77] active:bg-[#5AB368] active:scale-95 shadow-lg flex items-center justify-center text-white text-xl font-bold"
             aria-label="Right"
           >
-            ▶
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 12L12 18L12 15.5L15.5 12L12 8.5L12 6L18 12Z" fill="white" />
+              <path d="M12 15.5L8.5 12L12 8.5L12 12L12 15.5Z" fill="white" fillOpacity="0.6" />
+            </svg>
           </button>
           <div />
           <button
             onTouchStart={handleTouch("down")}
             onClick={handleClick("down")}
-            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-emerald-600 active:bg-emerald-500 active:scale-95 shadow-lg flex items-center justify-center text-white text-xl"
+            className="w-14 h-14 min-w-[56px] min-h-[56px] rounded-full bg-[#FFD93D] active:bg-[#E6C236] active:scale-95 shadow-lg flex items-center justify-center text-white text-xl font-bold"
             aria-label="Down"
           >
-            ▼
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 18L18 12L15.5 12L12 15.5L8.5 12L6 12L12 18Z" fill="white" />
+              <path d="M15.5 12L12 8.5L8.5 12L12 12L15.5 12Z" fill="white" fillOpacity="0.6" />
+            </svg>
           </button>
           <div />
         </div>
